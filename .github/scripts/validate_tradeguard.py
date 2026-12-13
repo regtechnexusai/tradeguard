@@ -43,7 +43,7 @@ def main():
         errors.append("site-version.js: file is missing")
     else:
         version_source = version_file.read_text(encoding="utf-8")
-        match = re.search(r'BUILD_VERSION\\s*=\\s*["\\']v(\\d+)["\\']', version_source)
+        match = re.search(r"BUILD_VERSION\s*=\s*['\"]v(\d+)['\"]", version_source)
         if not match:
             errors.append("site-version.js: BUILD_VERSION must use the v<number> format")
         else:
@@ -71,7 +71,7 @@ def main():
         for ref in parser.versioned_assets:
             parsed = urlsplit(ref)
             versions = parse_qs(parsed.query).get("v", [])
-            if len(versions) != 1 or not re.fullmatch(r"\\d+", versions[0]):
+            if len(versions) != 1 or not re.fullmatch(r"\d+", versions[0]):
                 errors.append(f"{page.name}: asset cache key must contain one numeric v parameter: {ref}")
             elif parsed.path.endswith("/site-version.js") or parsed.path == "./site-version.js":
                 if build_version is not None and versions[0] != build_version:
@@ -79,7 +79,7 @@ def main():
 
     for js in ROOT.glob("*.js"):
         source = js.read_text(encoding="utf-8")
-        for match in re.finditer(r'import\\s+(?:[^;]*?\\s+from\\s+)?["\\'](\\./[^"\\']+)["\\']', source):
+        for match in re.finditer(r'import\s+(?:[^;]*?\s+from\s+)?["\'](\./[^"\']+)["\']', source):
             ref = match.group(1).split("?", 1)[0]
             if not (ROOT / ref[2:]).exists():
                 errors.append(f"{js.name}: missing local module import {ref}")
