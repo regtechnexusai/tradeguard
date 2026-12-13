@@ -473,14 +473,14 @@ pilotForm.addEventListener("submit", (event) => {
   const type = document.querySelector("#pilotType").value;
 
   const message = [
-    "TradeGuard pilot request",
+    "TradeGuard preliminary walkthrough request",
     `Name: ${name}`,
     `Organisation: ${organisation}`,
     `Organisation type: ${type}`,
-    "I would like to discuss a TradeGuard trade-finance/TBML review pilot."
+    "I would like to request a preliminary TradeGuard walkthrough using an appropriate sample scenario."
   ].join("\n");
 
-  const subject = `TradeGuard pilot request — ${organisation}`;
+  const subject = `TradeGuard preliminary walkthrough request — ${organisation}`;
   pilotMessage.textContent = "A draft email is opening with To left blank. Enter the recipient, review it and press Send.";
   if (window.RegTechEmail?.open) {
     window.RegTechEmail.open(subject, message);
